@@ -24,7 +24,9 @@
                 </button>
                 <div class="collapse navbar-collapse" id="navigation">
                     <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="#courses">Курсы</a></li>
                         <li class="nav-item"><a class="nav-link" href="#about">О нас</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#tutors">Репетиторы</a></li>
                         <li class="nav-item"><a class="nav-link" href="#contacts">Контакты</a></li>
                         <li class="nav-item"><span class="nav-link disabled">Личный кабинет</span></li>
                     </ul>
@@ -56,6 +58,85 @@
             </div>
         </section>
 
+        <section id="courses" class="my-5">
+            <h2 class="h3">Языковые курсы</h2>
+            <form id="course-search" class="row g-3 mb-3">
+                <div class="col-12 col-md-6">
+                    <label class="form-label" for="course-name">Название курса</label>
+                    <input class="form-control" id="course-name" type="search" placeholder="Введите название">
+                </div>
+                <div class="col-12 col-md-4">
+                    <label class="form-label" for="course-level">Уровень</label>
+                    <select class="form-select" id="course-level">
+                        <option value="">Все уровни</option>
+                        <option value="Beginner">Начальный</option>
+                        <option value="Intermediate">Средний</option>
+                        <option value="Advanced">Продвинутый</option>
+                    </select>
+                </div>
+                <div class="col-12 col-md-2 d-flex align-items-end">
+                    <button class="btn btn-primary w-100">Найти</button>
+                </div>
+            </form>
+            <p id="course-status" class="text-secondary">Загрузка курсов…</p>
+            <div class="table-responsive">
+                <table class="table table-bordered align-middle">
+                    <caption class="visually-hidden">Список языковых курсов</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th>Курс</th>
+                            <th>Уровень</th>
+                            <th>Преподаватель</th>
+                            <th>Недель</th>
+                            <th>Часов в неделю</th>
+                            <th>Цена за час</th>
+                        </tr>
+                    </thead>
+                    <tbody id="course-list"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="tutors" class="mb-4">
+            <h2 class="h3">Репетиторы</h2>
+            <p id="selected-course" class="text-secondary">Можно выбрать курс, чтобы подобрать репетиторов по его уровню.</p>
+            <div class="row g-3 mb-3">
+                <div class="col-12 col-md-4">
+                    <label class="form-label" for="tutor-language">Язык обучения</label>
+                    <select class="form-select" id="tutor-language"><option value="">Все языки</option></select>
+                </div>
+                <div class="col-12 col-md-4">
+                    <label class="form-label" for="tutor-level">Уровень</label>
+                    <select class="form-select" id="tutor-level">
+                        <option value="">Все уровни</option>
+                        <option value="Beginner">Начальный</option>
+                        <option value="Intermediate">Средний</option>
+                        <option value="Advanced">Продвинутый</option>
+                    </select>
+                </div>
+                <div class="col-12 col-md-4">
+                    <label class="form-label" for="tutor-experience">Опыт от, лет</label>
+                    <input class="form-control" id="tutor-experience" type="number" min="0">
+                </div>
+            </div>
+            <p id="tutor-status" class="text-secondary">Загрузка репетиторов…</p>
+            <div class="table-responsive">
+                <table class="table table-bordered align-middle">
+                    <caption class="visually-hidden">Список репетиторов</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th>Фото</th>
+                            <th>Имя</th>
+                            <th>Уровень</th>
+                            <th>Языки общения</th>
+                            <th>Опыт, лет</th>
+                            <th>Цена за час</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tutor-list"></tbody>
+                </table>
+            </div>
+        </section>
     </main>
 
     <footer id="contacts" class="border-top bg-light py-4">
