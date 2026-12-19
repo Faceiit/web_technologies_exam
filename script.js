@@ -6,6 +6,7 @@ const LEVEL_NAMES = {
 
 let courses = [];
 let tutors = [];
+let currentPage = 1;
 
 const courseList = document.getElementById('course-list');
 const courseStatus = document.getElementById('course-status');
@@ -26,14 +27,36 @@ function addCell(row, value) {
     return cell;
 }
 
+function renderPagination(pageCount) {
+    const pagination = document.getElementById('course-pagination');
+    pagination.replaceChildren();
+    for (let page = 1; page <= pageCount; page += 1) {
+        const item = document.createElement('li');
+        item.className = 'page-item';
+        const button = document.createElement('button');
+        button.className = 'page-link';
+        button.textContent = page;
+        if (page === currentPage) {
+            item.classList.add('active');
+        }
+        button.addEventListener('click', () => {
+            currentPage = page;
+            renderCourses();
+        });
+        item.append(button);
+        pagination.append(item);
+    }
+}
+
 function renderCourses() {
     const name = courseName.value.trim().toLowerCase();
     const filteredCourses = courses.filter((course) =>
         course.name.toLowerCase().includes(name) &&
         (!courseLevel.value || course.level === courseLevel.value)
     );
+    const firstIndex = (currentPage - 1) * 5;
     courseList.replaceChildren();
-    filteredCourses.forEach((course) => {
+    filteredCourses.slice(firstIndex, firstIndex + 5).forEach((course) => {
         const row = document.createElement('tr');
         const nameCell = addCell(row, course.name);
         const description = document.createElement('p');
@@ -50,6 +73,7 @@ function renderCourses() {
     courseStatus.textContent = filteredCourses.length
         ? `Найдено курсов: ${filteredCourses.length}`
         : 'Курсы не найдены.';
+    renderPagination(Math.ceil(filteredCourses.length / 5));
 }
 
 function renderTutors() {
@@ -100,6 +124,7 @@ async function loadRecords() {
 
 document.getElementById('course-search').addEventListener('submit', (event) => {
     event.preventDefault();
+    currentPage = 1;
     renderCourses();
 });
 
