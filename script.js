@@ -11,7 +11,11 @@ const courseList = document.getElementById('course-list');
 const courseStatus = document.getElementById('course-status');
 const tutorList = document.getElementById('tutor-list');
 const tutorStatus = document.getElementById('tutor-status');
+const courseName = document.getElementById('course-name');
+const courseLevel = document.getElementById('course-level');
 const tutorLanguage = document.getElementById('tutor-language');
+const tutorLevel = document.getElementById('tutor-level');
+const tutorExperience = document.getElementById('tutor-experience');
 
 
 
@@ -23,8 +27,13 @@ function addCell(row, value) {
 }
 
 function renderCourses() {
+    const name = courseName.value.trim().toLowerCase();
+    const filteredCourses = courses.filter((course) =>
+        course.name.toLowerCase().includes(name) &&
+        (!courseLevel.value || course.level === courseLevel.value)
+    );
     courseList.replaceChildren();
-    courses.forEach((course) => {
+    filteredCourses.forEach((course) => {
         const row = document.createElement('tr');
         const nameCell = addCell(row, course.name);
         const description = document.createElement('p');
@@ -38,14 +47,20 @@ function renderCourses() {
         addCell(row, `${course.course_fee_per_hour} ₽`);
         courseList.append(row);
     });
-    courseStatus.textContent = courses.length
-        ? `Найдено курсов: ${courses.length}`
+    courseStatus.textContent = filteredCourses.length
+        ? `Найдено курсов: ${filteredCourses.length}`
         : 'Курсы не найдены.';
 }
 
 function renderTutors() {
+    const experience = Number(tutorExperience.value);
+    const filteredTutors = tutors.filter((tutor) =>
+        (!tutorLanguage.value || tutor.languages_offered.includes(tutorLanguage.value)) &&
+        (!tutorLevel.value || tutor.language_level === tutorLevel.value) &&
+        tutor.work_experience >= experience
+    );
     tutorList.replaceChildren();
-    tutors.forEach((tutor) => {
+    filteredTutors.forEach((tutor) => {
         const row = document.createElement('tr');
         const photoCell = document.createElement('td');
         const photo = document.createElement('span');
@@ -60,8 +75,8 @@ function renderTutors() {
         addCell(row, `${tutor.price_per_hour} ₽`);
         tutorList.append(row);
     });
-    tutorStatus.textContent = tutors.length
-        ? `Найдено репетиторов: ${tutors.length}`
+    tutorStatus.textContent = filteredTutors.length
+        ? `Найдено репетиторов: ${filteredTutors.length}`
         : 'Репетиторы не найдены.';
 }
 
@@ -82,5 +97,14 @@ async function loadRecords() {
     });
     renderTutors();
 }
+
+document.getElementById('course-search').addEventListener('submit', (event) => {
+    event.preventDefault();
+    renderCourses();
+});
+
+tutorLanguage.addEventListener('change', renderTutors);
+tutorLevel.addEventListener('change', renderTutors);
+tutorExperience.addEventListener('input', renderTutors);
 
 loadRecords();
