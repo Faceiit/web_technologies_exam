@@ -7,6 +7,7 @@ const LEVEL_NAMES = {
 let courses = [];
 let tutors = [];
 let currentPage = 1;
+let selectedRecord = null;
 
 const courseList = document.getElementById('course-list');
 const courseStatus = document.getElementById('course-status');
@@ -25,6 +26,33 @@ function addCell(row, value) {
     cell.textContent = value;
     row.append(cell);
     return cell;
+}
+
+function selectRecord(record, type, row) {
+    selectedRecord = { id: record.id, type };
+    document.querySelectorAll('.table-primary').forEach((item) => {
+        item.classList.remove('table-primary');
+    });
+    row.classList.add('table-primary');
+    if (type === 'course') {
+        tutorLevel.value = record.level;
+        document.getElementById('selected-course').textContent = `Выбран курс «${record.name}».`;
+        renderTutors();
+    }
+    document.getElementById('request-button').disabled = false;
+}
+
+function addSelectButton(row, record, type) {
+    const cell = document.createElement('td');
+    const button = document.createElement('button');
+    button.className = 'btn btn-outline-primary btn-sm';
+    button.textContent = 'Выбрать';
+    if (selectedRecord && selectedRecord.id === record.id && selectedRecord.type === type) {
+        row.classList.add('table-primary');
+    }
+    button.addEventListener('click', () => selectRecord(record, type, row));
+    cell.append(button);
+    row.append(cell);
 }
 
 function renderPagination(pageCount) {
@@ -68,6 +96,7 @@ function renderCourses() {
         addCell(row, course.total_length);
         addCell(row, course.week_length);
         addCell(row, `${course.course_fee_per_hour} ₽`);
+        addSelectButton(row, course, 'course');
         courseList.append(row);
     });
     courseStatus.textContent = filteredCourses.length
@@ -97,6 +126,7 @@ function renderTutors() {
         addCell(row, tutor.languages_spoken.join(', '));
         addCell(row, tutor.work_experience);
         addCell(row, `${tutor.price_per_hour} ₽`);
+        addSelectButton(row, tutor, 'tutor');
         tutorList.append(row);
     });
     tutorStatus.textContent = filteredTutors.length

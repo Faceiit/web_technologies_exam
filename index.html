@@ -91,6 +91,7 @@
                             <th>Недель</th>
                             <th>Часов в неделю</th>
                             <th>Цена за час</th>
+                            <th>Выбор</th>
                         </tr>
                     </thead>
                     <tbody id="course-list"></tbody>
@@ -135,11 +136,14 @@
                             <th>Языки общения</th>
                             <th>Опыт, лет</th>
                             <th>Цена за час</th>
+                            <th>Выбор</th>
                         </tr>
                     </thead>
                     <tbody id="tutor-list"></tbody>
                 </table>
             </div>
+            <button id="request-button" class="btn btn-primary" disabled
+                data-bs-toggle="modal" data-bs-target="#request-modal">Оформить заявку</button>
         </section>
     </main>
 
@@ -154,5 +158,30 @@
         </div>
     </footer>
 
+    <div class="modal fade" id="request-modal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h2 class="modal-title fs-5">Запрос на занятие</h2>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <label class="form-label d-block mb-3">Имя
+                        <input class="form-control mt-1">
+                    </label>
+                    <label class="form-label d-block mb-3">Почта
+                        <input class="form-control mt-1" type="email">
+                    </label>
+                    <label class="form-label d-block mb-0">Сообщение
+                        <textarea class="form-control mt-1" rows="3"></textarea>
+                    </label>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" disabled>Отменить</button>
+                    <button class="btn btn-primary" disabled>Отправить</button>
+                </div>
+            </div>
+        </div>
+    </div>
 </body>
 </html>
